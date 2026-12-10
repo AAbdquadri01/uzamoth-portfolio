@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+
+    <style>
+        /* DYNAMIC DAY/NIGHT THEME (SAFE INTEGRATION)*/
+
+        :root,
+        body[data-theme="day"] {
+            --bg-color: #f0f8ff;
+            --text-color: #333333;
+            --icon-content: "☀️";
+            --icon-color: #ffbc00;
+        }
+
+        /* 2. Global Color Variables for Night Mode */
+        body[data-theme="night"] {
+            --bg-color: #0b1528;
+            --text-color: #ffffff;
+            --icon-content: "🌙";
+            --icon-color: #f1c40f;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding: 0 10%;
+        }
+
+        /* 4. Isolated Styling for the Sky Icon Container */
+        .theme-container {
+            text-align: right;
+            padding: 20px;
+        }
+
+        .sky-icon {
+            font-size: 4rem;
+            display: inline-block;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        .sky-icon::before {
+            content: var(--icon-content);
+            filter: drop-shadow(0 0 15px var(--icon-color));
+        }
+
+        @keyframes floatIcon {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .logo {
+            cursor: default;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #888;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #000;
+        }
+
+        :root {
+            --primary-color: #ff6b6b;
+            --text-dark: #333;
+            --text-light: #777;
+            --bg-gray: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        /* WELCOME GATE */
+
+        .welcome-gate {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .welcome-gate.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gate-card {
+            width: 90%;
+            max-width: 500px;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+
+            color: white;
+            transform: translateY(-60px);
+            transition: transform 0.6s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .welcome-gate.show .gate-card {
+            transform: translateY(0);
+        }
+
+        .gate-card h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .gate-card p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .gate-card button {
+            padding: 14px 36px;
+            border-radius: 40px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .gate-card button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.5);
+        }
+
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin: 8px 0;
+        }
+
+        .hero-text strong {
+            color: var(--text-dark);
+        }
+
+        .hero-visual {
+            flex: 1;
+            text-align: right;
+            display: flex;
+        }
+
+        .hero-visual img {
+            max-width: 100%;
+            height: 80%;
+        }
+
+        /* Grid Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--bg-gray);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+
+        /* ✅ LARGE LAPTOPS (1200px ↓) */
+
+        @media (max-width: 1200px) {
+            body {
+                padding: 0 6%;
+            }
+
+            .services-container {
+                gap: 50px;
+            }
+        }
+
+        /* ✅ TABLETS (992px ↓) */
+
+        @media (max-width: 992px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .about-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .text-content {
+                max-width: 100%;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .masked-image {
+                width: 100%;
+            }
+
+            .services-list {
+                gap: 30px;
+            }
+        }
+
+        /* ✅ MOBILE LARGE (768px ↓) */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .text-content h1 {
+                font-size: 1.7rem;
+            }
+
+            .text-content p {
+                font-size: 1rem;
+            }
+
+            .gallery-section h3 {
+                font-size: 1rem;
+                text-align: center;
+            }
+
+            .art-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ✅ MOBILE SMALL (480px ↓) */
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .text-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .gate-card {
+                padding: 35px 25px;
+            }
+
+            .gate-card h1 {
+                font-size: 24px;
+            }
+
+            .gate-card p {
+                font-size: 15px;
+            }
+
+            .art-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="theme-container">
+        <!-- The icon will change based on the CSS -->
+        <div class="sky-icon"></div>
+        <h1 id="greeting">Good day!</h1>
+    </div>
+
+    <nav>
+        <h1 class="logo">
+            &lt;<span class="first">Uzamoth</span>&gt;
+            &nbsp;
+            &lt;/<span class="last">Abdquadri</span>&gt;
+        </h1>
+        <ul class="nav-links">
+            <li><a href="./Work.html">Work</a></li>
+            <li><a href="./play.html">Play</a></li>
+            <li><a href="./About.html">About</a></li>
+            <li><a href="./resume.html">Resume</a></li>
+        </ul>
+    </nav>
+
+
+    <div id="welcomeGate" class="welcome-gate">
+        <div class="gate-card">
+            <h1>Welcome 👋</h1>
+            <p>
+                Welcome to <strong>Uzamoth Abdquadri</strong> Portfolio.<br />
+                Explore my projects, skills, and creative journey.
+            </p>
+            <button id="enterBtn">Enter Portfolio</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <header class="hero">
+            <div class="hero-text">
+                <h1>Hi, I'm Uzamoth, a <span class="highlight">Software & Hardware Engineer</span> focused on
+                    High-Performance Web Systems</h1>
+
+                <p>Previous Instructor <strong>Frontend Engineer at GIIT Africa</strong>; previously <strong>QA Engineer at
+                        uTest</strong> and <strong>DecOps LLC</strong></p>
+
+                <p>Specializing in converting complex <strong>Adobe designs</strong> into responsive, production-ready
+                    code for local and international clients</p>
+
+                <p>Member of the <strong>Adobe XD Community</strong></p>
+            </div>
+            <div class="hero-visual">
+                <img src="./images/My3d sytem designs.png" alt="Design Illustration">
+            </div>
+        </header>
+
+        <!-- PORTFOLIO GRID -->
+        <main class="project-grid">
+            <div class="project-card" id="card1">
+                <img src="./doubleimages/Front Page.png" alt="Portfolio Work 1">
+            </div>
+            <div class="project-card" id="card2">
+                <img src="./doubleimages/Registration Page.png" alt="Portfolio Work 2">
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function updateTheme() {
+            const hour = new Date().getHours();
+            const body = document.body;
+            const greeting = document.getElementById('greeting');
+
+            // Define "Daytime" as 6:00 AM (6) to 6:00 PM (18)
+            if (hour >= 6 && hour < 18) {
+                body.setAttribute('data-theme', 'day');
+                greeting.textContent = "Good Day!";
+            } else {
+                body.setAttribute('data-theme', 'night');
+                greeting.textContent = "Good Night!";
+            }
+        }
+
+        // Run the function immediately when the page loads
+        updateTheme();
+
+        // Optional: Check every minute in case the user leaves the tab open during sunset/sunrise
+        setInterval(updateTheme, 60000);
+        // Example: Add a click interaction to the project cards
+        const cards = document.querySelectorAll('.project-card');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                alert(`You clicked on ${card.id}! In a real site, this would open a project page.`);
+            });
+        });
+
+        console.log("Portfolio page loaded successfully.");
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const gate = document.getElementById("welcomeGate");
+            const enterBtn = document.getElementById("enterBtn");
+
+            // Always show when page loads
+            setTimeout(() => {
+                gate.classList.add("show");
+                document.body.style.overflow = "hidden";
+            }, 300);
+
+            enterBtn.addEventListener("click", () => {
+                gate.classList.remove("show");
+                document.body.style.overflow = "auto";
+            });
+        });
+    </script>
+
+</body>
+
+</html>

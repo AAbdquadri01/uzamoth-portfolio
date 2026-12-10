@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzamoth Abdquadri | About</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-container">
+        <div class="sky-icon"></div>
+        <h1 id="greeting">Good day!</h1>
+    </div>
+
+    <nav>
+        <h1 class="logo">
+            &lt;<span class="first">Uzamoth</span>&gt;
+            &nbsp;
+            &lt;/<span class="last">Abdquadri</span>&gt;
+        </h1>
+        <ul class="nav-links">
+            <li><a href="./Work.html">Work</a></li>
+            <li><a href="./play.html">Play</a></li>
+            <li><a href="./About.html" class="active">About</a></li>
+            <li><a href="./resume.html">Resume</a></li>
+        </ul>
+    </nav>
+
+    <div id="welcomeGate" class="welcome-gate">
+        <div class="gate-card">
+            <h1>Welcome 👋</h1>
+            <p>
+                Welcome to <strong>Uzamoth Abdquadri</strong>.<br />
+                Explore my QA automation, frontend engineering, and Adobe XD work.
+            </p>
+            <button id="enterBtn">Enter Portfolio</button>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="about-section">
+            <div class="text-content">
+                <h1>Get to know more <span class="highlight">about Abdquadri</span></h1>
+
+                <p>
+                    I'm a QA Automation Engineer and Frontend Web Developer based in Lagos, Nigeria, working with teams
+                    across US, Canadian, and Australian time zones. My background spans quality assurance on uTest,
+                    frontend engineering at GIIT Africa and DecOps LLC, and hands-on software and hardware support.
+                </p>
+
+                <p>
+                    I bridge UI craft and test reliability—building responsive interfaces with HTML, CSS, JavaScript,
+                    React, and Adobe XD while automating end-to-end UI, API, security, and network resilience checks
+                    with Playwright, Postman/Newman, Jira, Zephyr, and GitHub Actions.
+                </p>
+            </div>
+
+            <div class="image-content">
+                <img src="./images/myimageillustrato.png" alt="Illustration of Uzamoth at a desk">
+            </div>
+        </section>
+
+        <section class="services-section">
+            <div class="services-container">
+                <div class="image-wrapper">
+                    <img src="./images/workspace.jpg" alt="Developer and QA workspace" class="masked-image">
+                </div>
+
+                <div class="services-list">
+                    <div class="service-item">
+                        <p>
+                            <strong>Playwright &amp; CI/CD Automation.</strong> End-to-end UI testing using the Page
+                            Object Model (POM), security checks, <code>page.route()</code> network &amp; 500 error
+                            mocking, and automated GitHub Actions pipelines with HTML test reports.
+                        </p>
+                    </div>
+
+                    <div class="service-item">
+                        <p>
+                            <strong>API Testing &amp; Jira/Zephyr Traceability.</strong> REST API validation via
+                            Postman and Newman CLI paired with structured test cases (<code>ECQ-T1–T3</code>,
+                            <code>SEC-T1–T5</code>, <code>NET-T1–T2</code>) and defect tracking
+                            (<code>ECQ-BUG-1</code>).
+                        </p>
+                    </div>
+
+                    <div class="service-item">
+                        <p>
+                            <strong>Frontend Web Engineering.</strong> Clean, responsive interfaces built with HTML5,
+                            CSS3, JavaScript, React, Tailwind CSS, and Bootstrap, backed by Git/GitHub workflows.
+                        </p>
+                    </div>
+
+                    <div class="service-item">
+                        <p>
+                            <strong>Web Design in Adobe XD.</strong> Structured web and UI layouts designed in Adobe XD
+                            and exported into GitHub for transparent review and continuous updates.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h3>Selected UI &amp; QA visual previews—designed in Adobe XD and connected to my workflow.</h3>
+
+            <div class="art-grid">
+                <div class="art-card" onclick="openModal('images/My Work Space.png')">
+                    <div class="image-container">
+                        <img src="./images/My Work Space.png" alt="Workspace layout design preview">
+                        <div class="overlay"><span>View Project</span></div>
+                    </div>
+                    <p>Workspace Layout Preview</p>
+                </div>
+
+                <div class="art-card" onclick="openModal('images/UI PAGE.jpg')">
+                    <div class="image-container">
+                        <img src="./images/UI PAGE.jpg" alt="Real estate UI design preview">
+                        <div class="overlay"><span>View Project</span></div>
+                    </div>
+                    <p>Real Estate UI Design (Adobe XD)</p>
+                </div>
+
+                <div class="art-card" onclick="openModal('images/M software testing design.png')">
+                    <div class="image-container">
+                        <img src="./images/M software testing design.png" alt="Software testing workflow visual">
+                        <div class="overlay"><span>View Project</span></div>
+                    </div>
+                    <p>QA &amp; Testing Workflow Visual</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="artModal" class="modal" onclick="closeModal()">
+            <span class="close">&times;</span>
+            <img class="modal-content" id="modalImg" alt="Expanded project preview">
+            <div id="caption"></div>
+        </div>
+
+        <section class="contact-container">
+            <h1 class="main-title">Let's build &amp; ship reliable software</h1>
+
+            <div class="form-wrapper" style="margin-top: 30px;">
+                <form action="https://formspree.io/f/xgodovgv" method="POST"
+                    style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="email" name="_replyto" placeholder="Your Email Address" required
+                        style="background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 15px 20px; border-radius: 15px; font-family: 'Inter', sans-serif; width: 100%; max-width: 400px; outline: none;">
+
+                    <textarea name="message" placeholder="Tell me about the role or project..." required rows="4"
+                        style="background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 15px 20px; border-radius: 15px; font-family: 'Inter', sans-serif; width: 100%; max-width: 400px; outline: none; resize: none;"></textarea>
+
+                    <div style="margin-top: 10px;">
+                        <button type="submit" class="btn-hej"
+                            style="border: none; cursor: pointer; font-size: 1rem; font-family: inherit;">
+                            Hey Uzamoth
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="portfolio.js"></script>
+</body>
+
+</html>

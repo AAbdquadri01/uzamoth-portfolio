@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzamoth Abdquadri | Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* DYNAMIC DAY/NIGHT THEME */
+        :root,
+        body[data-theme="day"] {
+            --bg-color: #f0f8ff;
+            --text-color: #1e293b;
+            --muted-text: #475569;
+            --card-bg: #ffffff;
+            --card-border: rgba(15, 23, 42, 0.1);
+            --pill-bg: rgba(37, 99, 235, 0.1);
+            --accent: #2563eb;
+            --primary-color: #ff6b6b;
+            --icon-content: "☀️";
+            --icon-color: #ffbc00;
+            --nav-active: #0f172a;
+        }
+
+        body[data-theme="night"] {
+            --bg-color: #0b1528;
+            --text-color: #f8fafc;
+            --muted-text: #94a3b8;
+            --card-bg: #132038;
+            --card-border: rgba(148, 163, 184, 0.18);
+            --pill-bg: rgba(56, 189, 248, 0.14);
+            --accent: #38bdf8;
+            --primary-color: #ff6b6b;
+            --icon-content: "🌙";
+            --icon-color: #f1c40f;
+            --nav-active: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding: 0 10% 80px;
+        }
+
+        /* Sky Theme Header */
+        .theme-container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 0 0;
+        }
+
+        #greeting {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--muted-text);
+        }
+
+        .sky-icon {
+            font-size: 2.8rem;
+            display: inline-block;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        .sky-icon::before {
+            content: var(--icon-content);
+            filter: drop-shadow(0 0 15px var(--icon-color));
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 0 44px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            cursor: default;
+            transition: transform 0.25s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.03);
+        }
+
+        .first, .last {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted-text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--nav-active);
+        }
+
+        /* WELCOME GATE */
+        .welcome-gate {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .welcome-gate.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gate-card {
+            width: 90%;
+            max-width: 480px;
+            padding: 44px 36px;
+            border-radius: 22px;
+            text-align: center;
+            background: rgba(30, 41, 59, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            transform: translateY(-30px);
+            transition: transform 0.5s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .welcome-gate.show .gate-card {
+            transform: translateY(0);
+        }
+
+        .gate-card h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .gate-card p {
+            font-size: 1.05rem;
+            margin-bottom: 26px;
+            opacity: 0.9;
+        }
+
+        .gate-card button {
+            padding: 13px 34px;
+            border-radius: 40px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #2563eb;
+            color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gate-card button:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.5);
+        }
+
+        /* RESUME HEADER & ACTIONS */
+        .resume-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .resume-top h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .resume-role {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .resume-meta {
+            color: var(--muted-text);
+            font-size: 0.95rem;
+        }
+
+        .resume-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--card-border);
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        body[data-theme="night"] .btn-primary {
+            color: #091324;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-color);
+        }
+
+        /* RESUME GRID */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+        }
+
+        .resume-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .resume-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .exp-item {
+            margin-bottom: 18px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .exp-sub {
+            font-size: 0.88rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .resume-card p,
+        .resume-card li {
+            color: var(--muted-text);
+            font-size: 0.94rem;
+        }
+
+        .resume-card ul {
+            padding-left: 18px;
+        }
+
+        .resume-card li {
+            margin-bottom: 6px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .visual-preview {
+            margin-top: 14px;
+            border-radius: 12px;
+            max-width: 100%;
+            border: 1px solid var(--card-border);
+            display: none;
+        }
+
+        .visual-preview.visible {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                gap: 18px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0 5% 60px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+
+        @media print {
+            .theme-container, nav, .welcome-gate, .resume-actions {
+                display: none !important;
+            }
+            body {
+                padding: 0;
+                background: #ffffff;
+                color: #000000;
+            }
+            .resume-card, .resume-top {
+                box-shadow: none;
+                border: 1px solid #d1d5db;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="theme-container">
+        <div class="sky-icon"></div>
+        <span id="greeting">Good Day!</span>
+    </div>
+
+    <nav>
+        <h1 class="logo">
+            &lt;<span class="first">Uzamoth</span>&gt;
+            &nbsp;
+            &lt;/<span class="last">Abdquadri</span>&gt;
+        </h1>
+        <ul class="nav-links">
+            <li><a href="./Work.html">Work</a></li>
+            <li><a href="./play.html">Play</a></li>
+            <li><a href="./About.html">About</a></li>
+            <li><a href="./resume.html" class="active">Resume</a></li>
+        </ul>
+    </nav>
+
+    <div id="welcomeGate" class="welcome-gate">
+        <div class="gate-card">
+            <h1>Welcome 👋</h1>
+            <p>
+                Welcome to <strong>Uzamoth Abdquadri</strong> Resume.<br />
+                Review my QA automation, frontend engineering, and technical background.
+            </p>
+            <button id="enterBtn">Enter Portfolio</button>
+        </div>
+    </div>
+
+    <main>
+        <section class="resume-top">
+            <div>
+                <h1>Uzamoth Abdquadri</h1>
+                <p class="resume-role">QA Automation Engineer &amp; Frontend Web Developer</p>
+                <p class="resume-meta">Lagos, Nigeria • Open to Remote Roles (US • Canada • Australia) • GitHub: <code>AAbdquadri01</code></p>
+            </div>
+            <div class="resume-actions">
+                <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+                <a href="https://github.com/AAbdquadri01/ecommerce-qa-playwright" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Playwright QA Repo</a>
+                <a href="./Work.html" class="btn btn-secondary">View Projects</a>
+            </div>
+        </section>
+
+        <div class="resume-grid">
+            <div>
+                <section class="resume-card">
+                    <h2>Professional Summary</h2>
+                    <p>
+                        Detail-oriented QA Automation Engineer and Frontend Developer with hands-on experience in software quality assurance, automated end-to-end and API testing, responsive web development, and software/hardware troubleshooting. Remote-ready across US, Canadian, and Australian time zones.
+                    </p>
+                </section>
+
+                <section class="resume-card">
+                    <h2>Experience</h2>
+
+                    <div class="exp-item">
+                        <h3>QA Automation &amp; Test Engineering (Portfolio &amp; Project Work)</h3>
+                        <p class="exp-sub">Playwright • Postman/Newman • Jira • Zephyr • GitHub Actions</p>
+                        <ul>
+                            <li>Built and maintained the <code>ecommerce-qa-playwright</code> test suite using Page Object Model (POM), security checks, and <code>page.route()</code> network/500 fault mocking.</li>
+                            <li>Authored structured Jira and Zephyr test cases (<code>ECQ-T1–T3</code>, <code>SEC-T1–T5</code>, <code>NET-T1–T2</code>) and logged defect reports (<code>ECQ-BUG-1</code>) tied to CI runs.</li>
+                            <li>Automated REST API validation via Postman/Newman and integrated test runs into GitHub Actions with HTML report artifacts.</li>
+                        </ul>
+                    </div>
+
+                    <div class="exp-item">
+                        <h3>Frontend Engineer &amp; Instructor</h3>
+                        <p class="exp-sub">GIIT Africa • DecOps LLC • Client Web Projects</p>
+                        <ul>
+                            <li>Developed responsive web interfaces using HTML5, CSS3, JavaScript, React, Tailwind CSS, and Bootstrap.</li>
+                            <li>Translated web and UI layouts from Adobe XD into clean, maintainable frontend code and guided learners in practical web development.</li>
+                        </ul>
+                    </div>
+
+                    <div class="exp-item">
+                        <h3>QA Tester &amp; Technical Hardware/Software Support</h3>
+                        <p class="exp-sub">uTest • Software &amp; Hardware Diagnostics</p>
+                        <ul>
+                            <li>Executed functional and exploratory testing across web and application workflows, documenting clear reproduction steps and UI/UX issues.</li>
+                            <li>Diagnosed and resolved hardware and operating system issues across laptops, mobile devices, and systems setups.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <div>
+                <section class="resume-card">
+                    <h2>Technical Stack</h2>
+
+                    <p style="margin-bottom:6px;"><strong style="color:var(--text-color);">QA &amp; Test Automation</strong></p>
+                    <div class="skill-tags" style="margin-bottom:16px;">
+                        <span class="tag">Playwright</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Postman / Newman</span>
+                        <span class="tag">Jira</span>
+                        <span class="tag">Zephyr</span>
+                        <span class="tag">GitHub Actions</span>
+                    </div>
+
+                    <p style="margin-bottom:6px;"><strong style="color:var(--text-color);">Frontend &amp; Design</strong></p>
+                    <div class="skill-tags">
+                        <span class="tag">HTML5 / CSS3</span>
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Bootstrap</span>
+                        <span class="tag">Adobe XD</span>
+                        <span class="tag">Git / GitHub</span>
+                    </div>
+                </section>
+
+                <section class="resume-card">
+                    <h2>Resume Image / Asset</h2>
+                    <p style="margin-bottom:10px;">
+                        If you also keep a standalone resume image file (such as <code>./images/resume.png</code>), place it in <code>./images/</code> so it loads cleanly without a broken image box.
+                    </p>
+                    <img id="resumeImg" src="./images/resume.png" alt="Resume preview" class="visual-preview" onload="this.classList.add('visible')" onerror="this.classList.remove('visible')">
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateTheme() {
+            const hour = new Date().getHours();
+            const body = document.body;
+            const greeting = document.getElementById('greeting');
+
+            if (hour >= 6 && hour < 18) {
+                body.setAttribute('data-theme', 'day');
+                if (greeting) greeting.textContent = "Good Day!";
+            } else {
+                body.setAttribute('data-theme', 'night');
+                if (greeting) greeting.textContent = "Good Night!";
+            }
+        }
+        updateTheme();
+        setInterval(updateTheme, 60000);
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const gate = document.getElementById("welcomeGate");
+            const enterBtn = document.getElementById("enterBtn");
+
+            if (gate && enterBtn && !sessionStorage.getItem("resumeGateSeen")) {
+                setTimeout(() => {
+                    gate.classList.add("show");
+                    document.body.style.overflow = "hidden";
+                }, 250);
+            }
+
+            if (enterBtn && gate) {
+                enterBtn.addEventListener("click", () => {
+                    gate.classList.remove("show");
+                    document.body.style.overflow = "auto";
+                    sessionStorage.setItem("resumeGateSeen", "true");
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
