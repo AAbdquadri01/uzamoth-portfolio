@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uzamoth Abdquadri | Resume</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
 
     <style>
         /* DYNAMIC DAY/NIGHT THEME */
@@ -80,8 +82,15 @@
         }
 
         @keyframes floatIcon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
         }
 
         /* Navigation */
@@ -102,7 +111,8 @@
             transform: scale(1.03);
         }
 
-        .first, .last {
+        .first,
+        .last {
             color: var(--primary-color);
         }
 
@@ -352,6 +362,7 @@
             .resume-grid {
                 grid-template-columns: 1fr;
             }
+
             nav {
                 flex-direction: column;
                 gap: 18px;
@@ -363,6 +374,7 @@
             body {
                 padding: 0 5% 60px;
             }
+
             .nav-links {
                 flex-wrap: wrap;
                 justify-content: center;
@@ -371,15 +383,22 @@
         }
 
         @media print {
-            .theme-container, nav, .welcome-gate, .resume-actions {
+
+            .theme-container,
+            nav,
+            .welcome-gate,
+            .resume-actions {
                 display: none !important;
             }
+
             body {
                 padding: 0;
                 background: #ffffff;
                 color: #000000;
             }
-            .resume-card, .resume-top {
+
+            .resume-card,
+            .resume-top {
                 box-shadow: none;
                 border: 1px solid #d1d5db;
             }
@@ -420,14 +439,17 @@
 
     <main>
         <section class="resume-top">
-           <div>
+            <div>
                 <h1>Uzamoth Abdquadri</h1>
                 <p class="resume-role">QA Automation Engineer &amp; Frontend Web Developer</p>
-                <p class="resume-meta">Lagos, Nigeria (WAT / UTC+1 &bull; EST/GMT Overlap) &bull; Open to Global Remote &bull; GitHub: <a href="https://github.com/AAbdquadri01" target="_blank" rel="noopener noreferrer"><code>AAbdquadri01</code></a></p>
+                <p class="resume-meta">Lagos, Nigeria (WAT / UTC+1 &bull; EST/GMT Overlap) &bull; Open to Global Remote
+                    &bull; GitHub: <a href="https://github.com/AAbdquadri01" target="_blank"
+                        rel="noopener noreferrer"><code>AAbdquadri01</code></a></p>
             </div>
             <div class="resume-actions">
                 <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
-                <a href="https://github.com/AAbdquadri01/ecommerce-qa-playwright" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Playwright QA Repo</a>
+                <a href="https://github.com/AAbdquadri01/ecommerce-qa-playwright" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-secondary">Playwright QA Repo</a>
                 <a href="./Work.html" class="btn btn-secondary">View Projects</a>
             </div>
         </section>
@@ -437,7 +459,10 @@
                 <section class="resume-card">
                     <h2>Professional Summary</h2>
                     <p>
-                        Detail-oriented QA Automation Engineer and Frontend Developer with hands-on experience in software quality assurance, automated end-to-end and API testing, responsive web development, and software/hardware troubleshooting. Remote-ready across US, Canadian, and Australian time zones.
+                        Detail-oriented QA Automation Engineer and Frontend Developer with hands-on experience in
+                        software quality assurance, automated end-to-end and API testing, responsive web development,
+                        and software/hardware troubleshooting. Remote-ready across US, Canadian, and Australian time
+                        zones.
                     </p>
                 </section>
 
@@ -448,9 +473,14 @@
                         <h3>QA Automation &amp; Test Engineering (Portfolio &amp; Project Work)</h3>
                         <p class="exp-sub">Playwright • Postman/Newman • Jira • Zephyr • GitHub Actions</p>
                         <ul>
-                            <li>Built and maintained the <code>ecommerce-qa-playwright</code> test suite using Page Object Model (POM), security checks, and <code>page.route()</code> network/500 fault mocking.</li>
-                            <li>Authored structured Jira and Zephyr test cases (<code>ECQ-T1–T3</code>, <code>SEC-T1–T5</code>, <code>NET-T1–T2</code>) and logged defect reports (<code>ECQ-BUG-1</code>) tied to CI runs.</li>
-                            <li>Automated REST API validation via Postman/Newman and integrated test runs into GitHub Actions with HTML report artifacts.</li>
+                            <li>Built and maintained the <code>ecommerce-qa-playwright</code> test suite using Page
+                                Object Model (POM), security checks, and <code>page.route()</code> network/500 fault
+                                mocking.</li>
+                            <li>Authored structured Jira and Zephyr test cases (<code>ECQ-T1–T3</code>,
+                                <code>SEC-T1–T5</code>, <code>NET-T1–T2</code>) and logged defect reports
+                                (<code>ECQ-BUG-1</code>) tied to CI runs.</li>
+                            <li>Automated REST API validation via Postman/Newman and integrated test runs into GitHub
+                                Actions with HTML report artifacts.</li>
                         </ul>
                     </div>
 
@@ -458,8 +488,10 @@
                         <h3>Frontend Engineer &amp; Instructor</h3>
                         <p class="exp-sub">GIIT Africa • DecOps LLC • Client Web Projects</p>
                         <ul>
-                            <li>Developed responsive web interfaces using HTML5, CSS3, JavaScript, React, Tailwind CSS, and Bootstrap.</li>
-                            <li>Translated web and UI layouts from Adobe XD into clean, maintainable frontend code and guided learners in practical web development.</li>
+                            <li>Developed responsive web interfaces using HTML5, CSS3, JavaScript, React, Tailwind CSS,
+                                and Bootstrap.</li>
+                            <li>Translated web and UI layouts from Adobe XD into clean, maintainable frontend code and
+                                guided learners in practical web development.</li>
                         </ul>
                     </div>
 
@@ -467,8 +499,10 @@
                         <h3>QA Tester &amp; Technical Hardware/Software Support</h3>
                         <p class="exp-sub">uTest • Software &amp; Hardware Diagnostics</p>
                         <ul>
-                            <li>Executed functional and exploratory testing across web and application workflows, documenting clear reproduction steps and UI/UX issues.</li>
-                            <li>Diagnosed and resolved hardware and operating system issues across laptops, mobile devices, and systems setups.</li>
+                            <li>Executed functional and exploratory testing across web and application workflows,
+                                documenting clear reproduction steps and UI/UX issues.</li>
+                            <li>Diagnosed and resolved hardware and operating system issues across laptops, mobile
+                                devices, and systems setups.</li>
                         </ul>
                     </div>
                 </section>
@@ -478,7 +512,8 @@
                 <section class="resume-card">
                     <h2>Technical Stack</h2>
 
-                    <p style="margin-bottom:6px;"><strong style="color:var(--text-color);">QA &amp; Test Automation</strong></p>
+                    <p style="margin-bottom:6px;"><strong style="color:var(--text-color);">QA &amp; Test
+                            Automation</strong></p>
                     <div class="skill-tags" style="margin-bottom:16px;">
                         <span class="tag">Playwright</span>
                         <span class="tag">JavaScript</span>
@@ -488,7 +523,8 @@
                         <span class="tag">GitHub Actions</span>
                     </div>
 
-                    <p style="margin-bottom:6px;"><strong style="color:var(--text-color);">Frontend &amp; Design</strong></p>
+                    <p style="margin-bottom:6px;"><strong style="color:var(--text-color);">Frontend &amp;
+                            Design</strong></p>
                     <div class="skill-tags">
                         <span class="tag">HTML5 / CSS3</span>
                         <span class="tag">JavaScript (ES6+)</span>
@@ -502,10 +538,10 @@
 
                 <section class="resume-card">
                     <h2>Resume Image / Asset</h2>
-                    <p style="margin-bottom:10px;">
-                        If you also keep a standalone resume image file (such as <code>./images/resume.png</code>), place it in <code>./images/</code> so it loads cleanly without a broken image box.
-                    </p>
-                    <img id="resumeImg" src="./images/Uzamoth resuming canva.png" alt="Resume preview" class="visual-preview" onload="this.classList.add('visible')" onerror="this.classList.remove('visible')">
+                    <p style="margin-bottom:10px;">Current resume preview.</p>
+                    <img id="resumeImg" src="./images/Uzamoth resuming canva.png" alt="Resume preview"
+                        class="visual-preview" onload="this.classList.add('visible')"
+                        onerror="this.classList.remove('visible')">
                 </section>
             </div>
         </div>
