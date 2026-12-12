@@ -40,7 +40,9 @@
             --nav-active: #ffffff;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -228,6 +230,20 @@
             max-width: 62ch;
         }
 
+        .console-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            padding: 12px;
+            border-radius: 10px;
+            background: #090f1d;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            min-height: 68px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
         /* INTERACTIVE LAB GRID */
         .lab-grid {
             display: grid;
@@ -354,90 +370,6 @@
             color: #f87171;
         }
 
-        /* ADOBE XD / UI SHOWCASE STRIP */
-        .xd-section h3 {
-            font-size: 1.35rem;
-            margin-bottom: 16px;
-        }
-
-        .xd-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-
-        .xd-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.25s ease;
-        }
-
-        .xd-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .xd-card img {
-            width: 100%;
-            height: 165px;
-            object-fit: cover;
-            display: block;
-            background: #1e293b;
-        }
-
-        .xd-meta {
-            padding: 14px 16px;
-        }
-
-        .xd-meta span {
-            font-size: 0.78rem;
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        .xd-meta h4 {
-            font-size: 1rem;
-            margin-top: 2px;
-        }
-
-        /* LIGHTBOX MODAL */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(9, 15, 29, 0.88);
-            backdrop-filter: blur(8px);
-            z-index: 99999;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal.open {
-            display: flex;
-        }
-
-        .modal-inner {
-            max-width: 820px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .modal-inner img {
-            max-width: 100%;
-            max-height: 75vh;
-            border-radius: 14px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-        }
-
-        .modal-caption {
-            color: #f8fafc;
-            margin-top: 12px;
-            font-weight: 600;
-        }
-
         @media (max-width: 768px) {
             body {
                 padding: 0 6% 60px;
@@ -518,4 +450,81 @@
                         <button class="lab-btn" onclick="runSecurityTest()">Run Assertion</button>
                         <button class="lab-btn ghost" onclick="setPayload(`' OR 1=1 --`)">SQLi Preset</button>
                     </div>
-                    <div id="secOutput" class="console-output">Ready — awaiting
+                    <div id="secOutput" class="console-output">Ready — awaiting input or assertion run.</div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        function setPayload(value) {
+            const input = document.getElementById("secInput");
+            if (!input) return;
+            input.value = value;
+            runSecurityTest();
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function runSecurityTest() {
+            const input = document.getElementById("secInput");
+            const output = document.getElementById("secOutput");
+            if (!input || !output) return;
+
+            const raw = input.value;
+            if (!raw.trim()) {
+                output.innerHTML = '<span class="status-warn">[WARN] Empty input</span>\nEnter a payload or click "SQLi Preset" to test validation.';
+                return;
+            }
+
+            const xssPattern = /<\s*script\b|javascript:|on\w+\s*=|<\s*iframe\b|<\s*img\b[^>]*onerror/i;
+            const sqliPattern = /(\b(OR|AND)\b\s+['"]?\w+['"]?\s*=\s*['"]?\w+|'\s*(OR|AND)\s*'|--\s|;\s*(DROP|SELECT|INSERT|UPDATE|DELETE)\b)/i;
+
+            const found = [];
+            if (xssPattern.test(raw)) found.push("XSS (script/event injection)");
+            if (sqliPattern.test(raw)) found.push("SQLi (SQL logic/comment injection)");
+
+            const safePreview = escapeHtml(raw).replace(/(--|;)/g, "");
+
+            if (found.length > 0) {
+                output.innerHTML =
+                    '<span class="status-pass">[PASS • NEUTRALIZED]</span> Caught: ' + escapeHtml(found.join(" + ")) + "\n" +
+                    "Original input : " + escapeHtml(raw) + "\n" +
+                    "Safe output    : " + safePreview + "\n" +
+                    "What happened  : Risky tags/SQL tokens were flagged and neutralized so they cannot execute.";
+            } else {
+                output.innerHTML =
+                    '<span class="status-pass">[PASS • CLEAN]</span> No XSS or SQLi pattern matched.\n' +
+                    "Safe output    : " + safePreview + "\n" +
+                    "What happened  : Input passed the client-side check without risky injection patterns.";
+            }
+        }
+
+        (function initSandboxUi() {
+            const greetingEl = document.getElementById("greeting");
+            if (greetingEl) {
+                const hour = new Date().getHours();
+                if (hour < 12) greetingEl.textContent = "Good Morning!";
+                else if (hour < 18) greetingEl.textContent = "Good Afternoon!";
+                else greetingEl.textContent = "Good Evening!";
+            }
+
+            const gate = document.getElementById("welcomeGate");
+            const enterBtn = document.getElementById("enterBtn");
+            if (gate && enterBtn) {
+                enterBtn.addEventListener("click", function () {
+                    gate.classList.remove("show");
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
